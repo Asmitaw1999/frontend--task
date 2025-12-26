@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Blog Post - Interactive Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        article {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .blog-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blog-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(10px, 10px);
+            }
+        }
+
+        .blog-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .meta-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .meta-item:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .icon {
+            font-size: 1.2rem;
+        }
+
+        .blog-section {
+            padding: 40px;
+            animation: fadeIn 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .blog-section:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .blog-section:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .blog-section:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .blog-section h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .blog-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.4s ease;
+        }
+
+        .blog-section:hover h2::after {
+            width: 100%;
+        }
+
+        .blog-section p {
+            color: #555;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        ul li {
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        ul li::before {
+            content: '✓';
+            position: absolute;
+            left: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            background: #667eea;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: left 0.3s ease;
+            font-weight: bold;
+        }
+
+        ul li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        ul li:hover::before {
+            left: -35px;
+        }
+
+        .blog-image {
+            width: 100%;
+            border-radius: 15px;
+            margin: 25px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .blog-image:hover {
+            transform: scale(1.02) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .blog-footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .read-more-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .read-more-btn:hover::before {
+            left: 100%;
+        }
+
+        .read-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .read-more-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Floating animation for the image */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .blog-image {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Scroll reveal animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Interactive quote box */
+        .highlight-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #e17055;
+            font-style: italic;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(225, 112, 85, 0.3);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+
+            .blog-section {
+                padding: 25px;
+            }
+
+            .meta-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <article>
+        <header class="blog-header">
+            <h1>My First Blog Post</h1>
+            <div class="meta-info">
+                <div class="meta-item">
+                    <span class="icon">👤</span>
+                    <span><strong>Author:</strong> Asmita Waghmare</span>
+                </div>
+                <div class="meta-item">
+                    <span class="icon">📅</span>
+                    <span><strong>Published:</strong> 18 December 2025</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="blog-section">
+            <h2>Introduction</h2>
+            <p>
+                Welcome to my first blog! In this post, I am exploring how to build a
+                simple blog layout using basic HTML. This is a part of my
+                front-end development internship tasks.
+            </p>
+            <div class="highlight-box">
+                💡 "The journey of a thousand miles begins with a single step" - and this blog is my first step into web development!
+            </div>
+        </section>
+
+        <section class="blog-section">
+            <h2>Main Content</h2>
+            <p>Here are some things I will cover in my upcoming posts:</p>
+            <ul>
+                <li> HTML Basics and Semantic Tags</li>
+                <li> CSS Styling and Responsive Design</li>
+                <li> JavaScript Interactivity</li>
+                <li> Modern Web Development Tools</li>
+                <li> Best Practices and Performance</li>
+            </ul>
+            
+            <img src="https://picsum.photos/seed/picsum/200" alt="Blog Post Image" class="blog-image">
+        </section>
+
+        <section class="blog-section">
+            <h2>Conclusion</h2>
+            <p>
+                This is just the start of my web development journey.
+                Stay connected for more updates! I'm excited to share my learning
+                experiences and create amazing web projects.
+            </p>
+            <p>
+                Thank you for reading, and don't forget to check out my upcoming posts
+                where I'll dive deeper into each topic!
+            </p>
+        </section>
+
+        <footer class="blog-footer">
+            <a href="#" class="read-more-btn">Read More →</a>
+        </footer>
+    </article>
+
+    <script>
+        // Add smooth scroll reveal effect
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.blog-section').forEach(section => {
+            section.classList.add('scroll-reveal');
+            observer.observe(section);
+        });
+
+        // Add click effect to list items
+        document.querySelectorAll('ul li').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                this.style.color = 'white';
+                this.style.borderLeft = '4px solid #ffd700';
+                
+                setTimeout(() => {
+                    this.style.background = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
+                    this.style.color = 'inherit';
+                    this.style.borderLeft = '4px solid #667eea';
+                }, 300);
+            });
+        });
+
+        // Add interactive effect to Read More button
+        const readMoreBtn = document.querySelector('.read-more-btn');
+        readMoreBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Thank you for your interest! More content coming soon!');
+        });
+    </script>
+
+</body>
+</html>
